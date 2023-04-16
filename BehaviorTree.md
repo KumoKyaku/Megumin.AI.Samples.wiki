@@ -2,18 +2,28 @@
 
 # 介绍
 ## Summary
+为AAA和独立游戏设计的行为树插件。可以快速创建复杂的AI。
 
 ## Description
+- 符合人类直觉的行为树架构，更加易于学习。  
+  增加装饰器设计。条件装饰器使行为树用户界面更直观、更易读。  
+- 非常易于扩展，仅需几行代码就可以自定义节点和UI样式。  
+- 解决了许多传统行为树的使用痛点，值得不满足于传统行为树的用户尝试。  
+- 完整的子树支持，编辑器支持多个窗口，可以同时编辑和Debug父树和子树。
 
-[ [示例](https://github.com/KumoKyaku/Megumin.GameFramework.AI.Samples) | [反馈](https://github.com/KumoKyaku/Megumin.GameFramework.AI.Samples/issues) | [Wiki](https://github.com/KumoKyaku/Megumin.GameFramework.AI.Samples/wiki) ]
+[ [示例](https://github.com/KumoKyaku/Megumin.GameFramework.AI.Samples) | [反馈](https://github.com/KumoKyaku/Megumin.GameFramework.AI.Samples/issues) | [Wiki](https://github.com/KumoKyaku/Megumin.GameFramework.AI.Samples/wiki/BehaviorTree) ]
 
 ## Technical details
-- 使用UIElement构建的编辑器
-- 完整的编辑器代码，所有代码都是可见的，没有dll
-- 针对接口设计的架构，完全与业务逻辑解耦，更好的扩展性
-- 充分的性能优化，满足绝大多数游戏需求
-- 清晰的代码架构，完全模块化代码
+- 使用UIElement构建的编辑器。
+- 完整的C#代码，所有代码都是可见的，没有dll。
+- 针对接口设计的架构，完全与业务逻辑解耦，更好的扩展性。
+- 快速拆分内联子树，更好的分解和复用AI逻辑。
+- 充分的性能优化，满足绝大多数游戏需求。
+- 清晰的代码架构，完全模块化代码。
+- 灵活的参数绑定，允许手动修改绑定路径。
 
+---
+---
 # 依赖
 - "com.unity.settings-manager": "1.0.3"
 
@@ -87,13 +97,13 @@
   使用多线程异步实例化行为树。  
   缺点是不会在当前帧立刻完成并执行行为树。  
   并且初始化过程不能调用unity方法。  
-- AsyncParseBinding  
-  使用多线程异步绑定，解析binding对象。  
 - SharedMeta
   同一个行为树文件创建的实例，共享meta信息，主要是节点描述，节点坐标等运行时无关信息。  
 - LazyInitSubtree
   延迟实例化子树，推迟到子树节点运行时实例化。  
   默认是false。
+- UseGenerateCode  
+  使用生成的代码实例化行为树。
 
 如果主行为树使用多线程初始化，那么应该同时初始化子树，因为不会阻塞主线程。  
 如果主行为树使用Unity主线程初始化，那么应该延迟初始化子树，尽量不要让大量计算发生在同一帧。  
@@ -189,9 +199,7 @@ ResetFlag --> Return
 
 ## 装饰器
 
-在UE中装饰器并没有保存在Task内部，而是保存在父节点中。在父组合节点的子成员是一个新类，包含了装饰器和Task。  
-
-而本库采用方式是装饰器放在Task内部，并认为装饰器是Task的一部分。  
+本库采用方式是装饰器放在Task内部，并认为装饰器是Task的一部分。  
 依据是：在状态机中，条件节点从来就不是一个状态，而是一个过渡，过渡不是一等成员，不能独立存在与状态机中，只能依附于节点。  
 
 ~~我认为行为树将条件节点作为执行节点放在树中是一个失败设计。~~
@@ -264,7 +272,7 @@ ResetFlag --> Return
 ## AutoConvert
 自动类型转换存在2个部分。
 - 参数实例Path可以绑定到与参数声明类型不同的Agent的某个组件的成员。  
-- 节点成员值可以引用参数表中与成员声明类型不同的参数实例。  
+- TODO: 节点成员值可以引用参数表中与成员声明类型不同的参数实例。  
 
 显而易见的是，转换次数越多，性能越低。
 
