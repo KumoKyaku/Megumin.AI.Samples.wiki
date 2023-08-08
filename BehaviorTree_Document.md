@@ -4,9 +4,9 @@
 行为树是一种用于实现怪物、Boss等非玩家控制角色复杂行为的工具。  
 行为树是目前最常见的两种用来实现游戏角色AI的工具之一，另一种是有限状态机。  
 
-Megumin AI BehaviorTree是为AAA和独立游戏设计的行为树插件。  
+Megumin AI BehaviorTree是为AAA和独立游戏设计的行为树编辑器插件。  
 提供可视化编辑器，无需编写代码即可创建行为树。可以让设计师快速创建复杂的AI。  
-解决了许多传统行为树的使用痛点，值得不满足于传统行为树的用户尝试。  
+解决了许多传统行为树编辑器的使用痛点，值得不满足于传统行为树编辑器的用户尝试。  
 
 # 安装
 
@@ -45,7 +45,7 @@ Megumin AI BehaviorTree是为AAA和独立游戏设计的行为树插件。
 9. 参数表开关
 10. 帮助按钮
 11. 编辑器主界面
-12. Inpsector窗口，显示选中节点的详细信息。
+12. Inspector窗口，显示选中节点的详细信息。
 
 ## 创建行为树资产
 在Project窗口，Create/Megumin/AI/BehaviorTreeAsset，创建行为树资产。双击行为树资产即可打开行为树编辑器。  
@@ -60,12 +60,12 @@ BehaviorTreeRunner是执行行为树资产的组件。
 
 实例化参数 InitOption：  
 - AsyncInit  
-  使用多线程异步实例化行为树。  
+  使用多线程和异步实例化行为树实例。  
   缺点是不会在当前帧立刻完成并执行行为树。  
   并且初始化过程不能调用unity方法。  
 - SharedMeta  
   同一个行为树文件创建的实例，共享meta信息，主要是节点描述，节点坐标等运行时无关信息。  
-- LazyInitSubtree
+- LazyInitSubtree  
   延迟实例化子树，推迟到子树节点运行时实例化。  
   默认是false。
 - UseGenerateCode  
