@@ -1,2 +1,3 @@
-装饰器节点/Remap
+装饰器节点
+Remap
 BehaviorTree
