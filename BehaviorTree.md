@@ -11,7 +11,7 @@
 - 完整的子树支持，编辑器支持多个窗口，可以同时编辑和Debug父树和子树。 
 - 解决了许多传统行为树的使用痛点，值得不满足于传统行为树的用户尝试。  
 
-[ [示例](https://github.com/KumoKyaku/Megumin.GameFramework.AI.Samples) | [反馈](https://github.com/KumoKyaku/Megumin.GameFramework.AI.Samples/issues) | [Wiki](https://github.com/KumoKyaku/Megumin.GameFramework.AI.Samples/wiki/BehaviorTree) ]
+[ [Samples](https://github.com/KumoKyaku/Megumin.GameFramework.AI.Samples) | [Feedback](https://github.com/KumoKyaku/Megumin.GameFramework.AI.Samples/issues) | [Wiki](https://github.com/KumoKyaku/Megumin.GameFramework.AI.Samples/wiki/BehaviorTree) | [QQ Group]() | [Discord](https://discord.gg/6VZbxZgTRU) ]
 
 ## Technical details
 - 使用UIElement构建的编辑器。
@@ -104,11 +104,20 @@
   默认是false。
 - UseGenerateCode  
   使用生成的代码实例化行为树。
++ DelayRandomFrame  
+  实例化之后，开始执行树之前，延迟随机帧数。  
+  当同时实例化大量行为树时，并设置了执行间隔时，可以将实例分散到多个帧执行，用来防止尖峰帧卡顿。  
 
 如果主行为树使用多线程初始化，那么应该同时初始化子树，因为不会阻塞主线程。  
 如果主行为树使用Unity主线程初始化，那么应该延迟初始化子树，尽量不要让大量计算发生在同一帧。  
 
 运行参数 RunOption：  
++ FrameInterval  
+  执行的帧间隔  
++ TimeInterval  
+  执行的游戏时间间隔  
++ RealtimeInterval  
+  执行的实时时间间隔  
 - Log  
   打印节点切换等关键位置日志
 - Order  
@@ -202,7 +211,7 @@ ResetFlag --> Return
 本库采用的设计是，装饰器放在Task内部，并认为装饰器是Task的一部分。  
 依据是：在状态机中，条件节点从来就不是一个状态，而是一个过渡，过渡不是一等成员，不能独立存在与状态机中，只能依附于状态节点。  
 
-~~我认为行为树将条件节点作为执行节点放在树中是一个失败设计。~~
+~~笔者认为行为树将条件节点作为执行节点放在树中是一个失败设计。~~
 
 采用了装饰器放在Task内部的设计，那么有下面2种设计：  
 1. 先判断条件后进入Task （依据是：装饰器等价于其他行为树中的条件节点，只有经过了条件节点，才能到达Action节点）
@@ -461,8 +470,3 @@ Event和Trigger都是记录在树中的标记。
 ---
 # 参考连接
 - https://robohub.org/introduction-to-behavior-trees/
-
-# 特别鸣谢
-- [叶月葵](https://github.com/Hazukiaoi)
-
-
