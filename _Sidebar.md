@@ -2,10 +2,11 @@
 * [BehaviorTree_Document](./BehaviorTree_Document)
 * [BehaviorTree_Document_en](./BehaviorTree_Document_en)
 
-+ [技术细节](./技术细节)
-
 - [Task](./Task)
 - [Decorator](./Decorator)
+- 
++ [技术细节](./技术细节)
++ [优化(Lag Spike)](./优化)
 
 * [升级指导](./升级指导)
 
