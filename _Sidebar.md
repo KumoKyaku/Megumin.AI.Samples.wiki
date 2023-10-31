@@ -5,6 +5,8 @@
 - [Task](./Task)
 - [Decorator](./Decorator)
 
+* [Binding](./Binding)
+
 + [技术细节](./技术细节)
 + [优化(Lag Spike)](./优化)
 
